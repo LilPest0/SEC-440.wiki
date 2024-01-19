@@ -113,9 +113,7 @@ ping google.com
 - Edit settings from the homepage on vSphere
 - Change Network Adapter 1 to your assigned LAN network
 
-![image](https://github.com/LilPest0/SEC-440/assets/90120192/7c534e86-2d60-4e69-8403-0a8adcb3927d)
-
-### Configure web01 IP:
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/3c134f61-0d57-4001-b49f-4a18cdf596d4)### Configure web01 IP:
 
 - Power on the machine and sign in with default credentials
 - In Terminal, type `nmtui`
@@ -124,7 +122,7 @@ ping google.com
 - Change IPv4 address to 10.0.5.100/24
 - Set 10.0.5.2 as the Gateway and DNS Servers
 
-![image](https://github.com/LilPest0/SEC-440/assets/90120192/66cd17bc-248f-45df-8c9e-534bb5e46ef3)
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/cd45366e-475b-410a-9f51-7ef00a0b28a2)
 
 - Click `OK`
 - On the main menu, select `Set System Hostname` and change it to web01-benji
@@ -216,7 +214,7 @@ ssh root@10.0.5.100
 ## VRRP
 - On vyos1:
 ```
-configure
+conf
 set high-availability vrrp group WAN vrid 10
 set high-availability vrrp group WAN interface eth0
 set high-availability vrrp group WAN priority '200'
@@ -234,7 +232,7 @@ save
 
 - On vyos2:
 ```
-configure
+conf
 set high-availability vrrp group LAN vrid 20
 set high-availability vrrp group LAN interface eth1
 set high-availability vrrp group LAN priority '100'
