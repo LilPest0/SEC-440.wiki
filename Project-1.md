@@ -162,17 +162,14 @@ save
 - ^ Repeat above on vyos2
 - On web01, test Internet connection with `ping 8.8.8.8`
 
-(screenshot)
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/51a03b26-738c-4837-a110-8b5109aca0f3)
 
 ## MFA
 
 - On web01:
 ```
-sudo yum search epel
-sudo yum install epel-release
-sudo yum install google-authenticator qrencode-libs
-yum install google-authenticator
-google-authenticator
+sudo apt-get update
+sudo apt-get install libpam-google-authenticator
 ```
 - Open Google Authenticator on a smartphone, and click the `+` sign
 - Click `Enter a Set-Up Key`
@@ -208,6 +205,8 @@ sudo nano /etc/ssh/sshd_config
 ```
 sudo systemctl restart sshd.service
 ```
+
+(screenshot)
 
 - On xubuntu-LAN, attempt to SSH into web01
 ```
