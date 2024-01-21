@@ -22,7 +22,7 @@
 - Click the spinning circle icon in the top right to configure network settings
 - Configure Wired Connection with your assigned IPv4 address. Hit save when finished
 
-![image](https://github.com/LilPest0/SEC-440/assets/90120192/bdc38f2b-bef7-4882-8e15-0a46a698a400)
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/a1b6f119-facd-4bc7-9f66-fc992c576738)
 
 ## vyos1 Config
 
@@ -166,8 +166,11 @@ save
 
 - On web01:
 ```
-sudo apt-get update
-sudo apt-get install libpam-google-authenticator
+sudo yum search epel
+sudo yum install epel-release
+sudo yum install google-authenticator qrencode-libs
+yum install google-authenticator
+google-authenticator
 ```
 - Open Google Authenticator on a smartphone, and click the `+` sign
 - Click `Enter a Set-Up Key`
@@ -176,7 +179,7 @@ sudo apt-get install libpam-google-authenticator
 
 It will ask a few Questions:
 1. Do you want authentication tokens to be time-based? (y/n) y
-- Scan QR Code
+- Scan bigass QR Code
 2. Do you want me to update your "~/.google_authenticator" file? (y/n) y
 3. Do you want to disallow multiple uses of the same authentication token? (y/n) y
 4. By default, a new token is generated every 30 seconds by the mobile app. In order to compensate for possible time-skew between the client and the server, we allow an extra token before and after the current time. This allows for a time skew of up to 30 seconds between authentication server and client. If you experience problems with poor time synchronization, you can increase the window from its default size of 3 permitted codes (one previous code, the current code, the next code) to 17 permitted codes (the 8 previous codes, the current code, and the 8 next codes). This will permit for a time skew of up to 4 minutes between client and server. Do you want to do so? (y/n) n
@@ -193,23 +196,28 @@ sudo nano /etc/pam.d/sshd
 auth       required     pam_google_authenticator.so
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/e51357a2-b55e-4a01-b3aa-7782660fc3b5)
+
 - Save and exit
 ```
 sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
 sudo nano /etc/ssh/sshd_config
 ```
 - Change ChallengeResponseAuthentication from `no` to `yes`
+```
+sudo nano /etc/ssh/sshd_config
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/976f2a86-97f5-461a-b473-f0b3bd8f1542)
+
 - Save and exit
 ```
 sudo systemctl restart sshd.service
 ```
+sudo
+- On xubuntu-LAN, SSH into web01
 
-(screenshot)
-
-- On xubuntu-LAN, attempt to SSH into web01
-```
-ssh root@10.0.5.100
-```
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/e7431cb3-7e2e-47f6-bbb7-e7d299b341e7)
 
 ## VRRP
 - On vyos1:
