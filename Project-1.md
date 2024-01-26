@@ -301,3 +301,8 @@ tracepath -m 4 -b champlain.edu
 ```
 
 ## Reflections
+This lab was a challenge, but a challenge that I enjoyed nonetheless. I encountered two main issues over the course of this project: DNS and VRRP
+- DNS: After doing my configurations, xubuntu-wan had an Internet connection, but wasn't able to resolve DNS. I discovered that I had set the IPv4 method to DHCP instead of manual, so that was a quick fix. I also had to make the DNS server address the same as the default gateway (simple silly goofy mistake on my part.
+- VRRP: When I took off vyos1, xubuntu-wan was not able to ping web01. I solved this by manually connecting the two vyos boxed with NAT destinations, and then changing the default gateway on web01 after I realized I had configured it wrong. Easy fix
+
+I'm feeling pretty confident that if I was able to get this lab done, then the next one hopefully won't be too much of a headache!
