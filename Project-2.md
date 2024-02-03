@@ -315,24 +315,7 @@ curl 10.0.17.104
 curl 10.0.17.104
 ```
 
-- On xubuntu-lan, ssh into vyos1, vyos2, ha1 & ha2 with 4 separate terminals
-T1: `ssh vyos@10.0.17.14`
-
-T2: `ssh vyos@10.0.17.74`
-
-T3: `ssh champuser@10.0.6.11`
-
-T4: `ssh champuser@10.0.6.12`
-
-- Bring down vyos1
-
-T1 (vyos1): `show vrrp`
-
-T2 (vyos2): `show vrrp`
-
-T1 (vyos1): `poweroff`
-
-T2 (vyos2): `show vrrp`
+- Bring down vyos1 (active router) vyos1: `poweroff`
 
 - On xubuntu-wan:
 ```
@@ -340,10 +323,8 @@ curl 10.0.17.104
 curl 10.0.17.104
 ```
 
-- Open another terminal on xubuntu-lan, and ssh into web01
-- Shutdown ha1
+- On web01 (Bring down the active web server)
 ```
-sudo ssh root@10.0.5.100
 sudo shutdown -h now
 ```
 
@@ -353,15 +334,7 @@ curl 10.0.17.104
 curl 10.0.17.104
 ```
 
-- On xubuntu-lan
-
-T3 (ha1): `ip a`
-
-T4 (ha2): `ipa`
-
-T3 (ha1): `sudo shutdown -h now`
-
-T4 (ha2): `ipa`
+- On ha1: `sudo shutdown -h now`
 
 - On xubuntu-wan
 ```
