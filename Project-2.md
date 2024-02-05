@@ -325,7 +325,7 @@ curl 10.0.17.104
 
 - On web01 (Bring down the active web server)
 ```
-sudo shutdown -h now
+poweroff
 ```
 
 - While web01 is down, test connectivity on xubuntu-wan
@@ -334,10 +334,13 @@ curl 10.0.17.104
 curl 10.0.17.104
 ```
 
-- On ha1: `sudo shutdown -h now`
+- On ha1: `poweroff`
 
 - On xubuntu-wan
 ```
 curl 10.0.17.104
 curl 10.0.17.104
 ```
+
+## Takeaways:
+- CHECK SPELLING IN CONFIG FILES!
