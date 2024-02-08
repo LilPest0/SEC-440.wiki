@@ -22,6 +22,14 @@ Scheme:
 - db02-benji - 10.0.5.202
 - db03-benji - 10.0.5.203
 
+- On each box:
+```
+sudo apt install mariadb-server
+sudo apt install galera-4
+sudo nano /etc/mysql/mariadb.conf.d/60-galera.cnf
+```
+
+
 
 
 
