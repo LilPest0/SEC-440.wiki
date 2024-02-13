@@ -1,5 +1,7 @@
 # Web Application and Database Redundancy
 
+## Part 1: Database Redundancy
+
 ### u1,2,3 Setup
 ```
 sudo hostnamectl set-hostname db0x-benji
@@ -41,8 +43,46 @@ sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/32f8b499-f30d-4012-849e-be68a1f27bd9)
 
-- Once galera cluster is working, on u1 run `mariadb-secure-installation` to secure your database and set a root password (can allow root remote logins).  It should synchronize across u2 and u3.  Test by accessing mysql (mysql -u root -p) with your new password on each server
+- Once galera cluster is working, on u1 run `mariadb-secure-installation` to secure your database and set a root password (can allow root remote logins).  It should synchronize across u2 and u3.  Test by accessing mysql `sudo mysql -u root -p` with your new password on each server
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/cbc036ec-205f-467f-a3bb-97201952ad0a)
+
+- Stop MariaDB on all 3 boxes to make new cluster
+```
+systemctl stop mariadb
+```
+
+- On u1:
+```
+sudo galera_new_cluster
+sudo systemctl status mariadb
+```
+
+- On u2 and u3:
+```
+sudo systemctl start mariadb
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/42c0e8bc-68f6-45d1-8a0e-9511808a9afc)
+
+### Configure haproxy on ha1, ha2 to be the SQL  load balancer for u1, u2, u3
+- On ha1&2:
+```
+sudo nano /etc/haproxy/haproxy.cfg
+```
+
+- Add this on to the end
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/e236640f-a343-496e-b191-8014598c18bd)
+
+On both ha1&2
+
+```
+sudo systemctl restart haproxy
+
+```
+
+## Part 2: Tiered Web Application
 
 
 
