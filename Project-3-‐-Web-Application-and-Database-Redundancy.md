@@ -83,6 +83,39 @@ sudo systemctl restart haproxy
 ```
 
 ## Part 2: Tiered Web Application
+### Step 1: Prep web servers (web01/02) with PHP with MySQL support
+- On web01&02:
+```
+sudo yum install php php-mysql
+sudo systemctl restart httpd.service
+```
+
+- Create a new PHP file under the /var/www/html directory:
+```
+sudo nano /var/www/html/info.php
+```
+
+- When the file opens, type in the following code:
+```
+<?php
+phpinfo();
+    ?>
+```
+
+To verify it worked, type this URL in your browser:
+`http://your server's IP address/info.php`
+
+
+### Step 2: Create a MySQL/Maria DB
+
+
+### Step 3: PHP and MySQL Integration
+
+
+
+
+
+
 
 
 
