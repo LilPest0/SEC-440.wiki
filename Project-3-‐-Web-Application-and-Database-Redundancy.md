@@ -83,14 +83,22 @@ sudo systemctl restart haproxy
 ```
 
 ## Part 2: Tiered Web Application
+
+Current status:
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/3537e27c-8d56-4afb-979b-9e21cdad8a67)
+
+
 ### Step 1: Prep web servers (web01/02) with PHP with MySQL support
 - On web01&02:
 ```
+setsebool -P httpd_can_network_connect_db on
 sudo yum install php php-mysql
 sudo systemctl restart httpd.service
+sudo mysql_secure_installation
 ```
 
-- Create a new PHP file under the /var/www/html directory:
+- Create a new PHP file under the /var/www/html directory (on 1 of the 2 boxes):
 ```
 sudo nano /var/www/html/info.php
 ```
@@ -102,8 +110,10 @@ phpinfo();
     ?>
 ```
 
-To verify it worked, type this URL in your browser:
-`http://your server's IP address/info.php`
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/87586128-8efc-4a02-892c-74cd08c97211)
+
+To verify it worked, type this URL in your browser on xubuntu-wan:
+`http://10.0.5.100/info.php`
 
 
 ### Step 2: Create a MySQL/Maria DB
