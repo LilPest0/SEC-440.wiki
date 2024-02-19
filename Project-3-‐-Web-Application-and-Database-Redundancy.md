@@ -115,11 +115,79 @@ phpinfo();
 To verify it worked, type this URL in your browser on xubuntu-wan:
 `http://10.0.5.100/info.php`
 
-
 ### Step 2: Create a MySQL/Maria DB
 
+I made a shark database for this project.
+
+On u1:
+```
+sudo mysql
+CREATE DATABASE shark_species;
+USE shark_species;
+
+CREATE TABLE sharks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    species VARCHAR(100) NOT NULL,
+    scientific_name VARCHAR(255) NOT NULL,
+    average_size VARCHAR(50),
+    habitat VARCHAR(100),
+    description TEXT
+);
+
+```
+
+Insert data
+```
+INSERT INTO sharks (species, scientific_name, average_size, habitat, description)
+VALUES
+    ('Great White Shark', 'Carcharodon carcharias', 'Up to 6 meters', 'Oceans worldwide', 'The great white shark is notable for its size, with mature individuals growing up to 6.4 m in length and 3,324 kg in weight.'),
+    ('Hammerhead Shark', 'Sphyrnidae', 'Up to 6 meters', 'Tropical and warm temperate waters worldwide', 'Hammerhead sharks are known for their distinctive, flattened heads, which are shaped like a double-sided mallet, called a cephalofoil.'),
+    ('Whale Shark', 'Rhincodon typus', 'Up to 18 meters', 'Tropical and warm oceans', 'The whale shark is the largest known extant fish species, reaching up to 12.65 m (41.5 ft) in length. Despite its size, the whale shark feeds only on plankton and small fish through filter feeding.');
+
+```
 
 ### Step 3: PHP and MySQL Integration
+
+On both Web01 and Web02, create a PHP script to interact with the MySQL database and display the shark species information.
+
+```
+<?php
+$servername = "10.0.5.201"; 
+$username = "benji";
+$password = "password";
+$dbname = "shark_species";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Fetch data from the database
+$sql = "SELECT * FROM sharks";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // Output data of each row
+    while($row = $result->fetch_assoc()) {
+        echo "Species: " . $row["species"]. "<br>";
+        echo "Scientific Name: " . $row["scientific_name"]. "<br>";
+        echo "Average Size: " . $row["average_size"]. "<br>";
+        echo "Habitat: " . $row["habitat"]. "<br>";
+        echo "Description: " . $row["description"]. "<br><br>";
+    }
+} else {
+    echo "0 results";
+}
+$conn->close();
+?>
+
+```
+
+- Name the script 'sharks.php' and place it in '/var/www/html/'
+- Access the web application through your web browser by visiting 'http://10.0.5.100/sharks.php' and 'http://10.0.5.101/sharks.php'. You should see a list of shark species retrieved from the synchronized MySQL databases on u1, u2, and u3.
 
 
 
