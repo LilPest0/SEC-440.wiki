@@ -187,7 +187,7 @@ $conn->close();
 ```
 
 - Name the script 'sharks.php' and place it in '/var/www/html/'
-- Access the web application through your web browser by visiting 'http://10.0.5.100/sharks.php' and 'http://10.0.5.101/sharks.php'. You should see a list of shark species retrieved from the synchronized MySQL databases on u1, u2, and u3.
+- Access the web application through your web browser by visiting http://10.0.5.100/sharks.php and http://10.0.5.101/sharks.php. You should see a list of shark species retrieved from the synchronized MySQL databases on u1, u2, and u3.
 
 
 
