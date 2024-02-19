@@ -196,6 +196,7 @@ FLUSH PRIVILEGES;
 
 - Access the web application through your web browser by visiting http://10.0.5.100/sharks.php and http://10.0.5.101/sharks.php. You should see a list of shark species retrieved from the synchronized MySQL databases on u1, u2, and u3.
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/b51c4c37-13d4-407d-983a-322011a84416)
 
 
 
