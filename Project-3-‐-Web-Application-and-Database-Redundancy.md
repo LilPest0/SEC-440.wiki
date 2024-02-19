@@ -187,6 +187,13 @@ $conn->close();
 ```
 
 - Name the script 'sharks.php' and place it in '/var/www/html/'
+- On u1:
+```
+GRANT ALL PRIVILEGES ON *.* TO 'benji'@'10.0.5.100' IDENTIFIED BY 'password' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'benji'@'10.0.5.101' IDENTIFIED BY 'password' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+```
+
 - Access the web application through your web browser by visiting http://10.0.5.100/sharks.php and http://10.0.5.101/sharks.php. You should see a list of shark species retrieved from the synchronized MySQL databases on u1, u2, and u3.
 
 
