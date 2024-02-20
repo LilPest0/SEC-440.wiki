@@ -158,7 +158,9 @@ Need to figure out how to get the generated Administrator Password
 ### Submit Screenshot showing successful RDP connection to your AWS server from a system on SEC-440-LAN
 
 ```
-
+sudo apt-get update
+sudo apt-get install remmina remmina-plugin-rdp
+remmina
 ```
 
 
