@@ -198,8 +198,61 @@ FLUSH PRIVILEGES;
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/b51c4c37-13d4-407d-983a-322011a84416)
 
+### Make it multi-layered:
+- On web01 and web02, replace index.html with this:
+```
+<form action="search.php" method="post">
+    <label for="species">Select a shark species:</label>
+    <select name="species" id="species">
+        <option value="Great White Shark">Great White Shark</option>
+        <option value="Hammerhead Shark">Hammerhead Shark</option>
+        <option value="Whale Shark">Whale Shark</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+```
 
+Write /var/www/html/search.php:
+```
+<?php
+// Connect to the MySQL database
+$servername = "localhost"; // Replace with your MySQL server hostname or IP address
+$username = "your_mysql_username";
+$password = "your_mysql_password";
+$dbname = "shark_species"; // Replace with your database name
+$conn = new mysqli($servername, $username, $password, $dbname);
 
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// Get the selected shark species from the form
+$species = $_POST['species'];
+
+// Prepare and execute the SQL query
+$stmt = $conn->prepare("SELECT * FROM sharks WHERE species = ?");
+$stmt->bind_param("s", $species);
+$stmt->execute();
+$result = $stmt->get_result();
+
+// Display the search results
+if ($result->num_rows > 0) {
+    $row = $result->fetch_assoc();
+    echo "<h2>" . $row["species"] . "</h2>";
+    echo "<p><strong>Scientific Name:</strong> " . $row["scientific_name"] . "</p>";
+    echo "<p><strong>Average Size:</strong> " . $row["average_size"] . "</p>";
+    echo "<p><strong>Habitat:</strong> " . $row["habitat"] . "</p>";
+    echo "<p><strong>Description:</strong> " . $row["description"] . "</p>";
+} else {
+    echo "No results found for the selected species.";
+}
+
+// Close the database connection
+$conn->close();
+?>
+
+```
 
 
 
