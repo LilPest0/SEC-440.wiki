@@ -83,12 +83,6 @@ sudo systemctl restart haproxy
 ```
 
 ## Part 2: Tiered Web Application
-
-Current status:
-
-![image](https://github.com/LilPest0/SEC-440/assets/90120192/3537e27c-8d56-4afb-979b-9e21cdad8a67)
-
-
 ### Step 1: Prep web servers (web01/02) with PHP with MySQL support
 - On web01&02:
 ```
