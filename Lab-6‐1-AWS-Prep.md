@@ -138,7 +138,30 @@ sudo systemctl restart httpd
 ```
 - Change inbound rules to allow http & https
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/c13b2351-14a2-4169-a861-fd886627d03c)
+
 ### Submit Screenshot showing successful web connection to your AWS server from a system on SEC-440-LAN
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/e8ca18c5-8695-4f93-9172-29382e502f41)
+
+## Step 6: Window Instance
+Launch a Windows Server instance that is:
+Free-tier Eligible
+Use the same key pair
+Create a "Windows-Server" Security Group
+Figure out how to RDP into your AWS Windows Server from SEC-440-LAN
+Hints: Pay Attention to the Security Group Rules
+Need to figure out how to get the generated Administrator Password
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9cc714a5-21f7-4e48-970e-5022f772e787)
+
+### Submit Screenshot showing successful RDP connection to your AWS server from a system on SEC-440-LAN
+
+```
+
+```
+
+
+ 
 
 
