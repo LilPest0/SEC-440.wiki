@@ -248,6 +248,33 @@ $conn->close();
 
 ```
 
+I couldn't get the above stuff to work, so I resorted to just making a simple button that displays the info when you press it.
+
+index.html:
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shark Information</title>
+</head>
+<body>
+    <h1>Welcome to Sharkipedia</h1>
+    <p>Click the button below to get shark information:</p>
+    <form action="sharks.php">
+        <button type="submit">Click here to get shark info</button>
+    </form>
+</body>
+</html>
+
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/598e3205-494f-4a4b-9f21-781322f4033d)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/95a629ae-dd17-45f1-af41-c001a6bc2ef1)
+
+
 
 
 
