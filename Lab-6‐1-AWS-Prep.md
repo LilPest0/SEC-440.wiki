@@ -163,10 +163,20 @@ remmina
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/9a573f3e-f7c3-43e3-bead-dc4dea1b3218)
 
+- Note: I ended up not using Remmina to RDP into my instance, I ended up doing it with Remote Desktop on a Windows box.
+
 ### Submit Screenshot showing successful RDP connection to your AWS server from a system on SEC-440-LAN
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/6758a458-3be4-4f14-b032-ef61a3b882eb)
+
+## Step 7: Clean up your instances
+
+- Select both Instances and right click, then hit Terminate instance.
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8279e97a-b822-4e79-8418-d9bb85bb08c5)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/1d860b29-9bcd-42f3-a25e-1ab77daca8f2)
 
 
- 
 
 
