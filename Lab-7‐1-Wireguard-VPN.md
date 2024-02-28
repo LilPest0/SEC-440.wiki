@@ -127,6 +127,33 @@ wg showconf wg0 | tee /etc/wireguard/wg0.conf
 ```
 This will take the current wireguard config for wg0 and save it as a config file
 
+On AWS ubuntu:
+```
+sudo nano wg0.conf
+```
 
+- Add `Address = 10.0.101.1` below private key
 
+On xubuntu-lan:
+```
+sudo nano wg0.conf
+```
+
+- Add `Address = 10.0.101.2` below private key
+- Add `PersistentKeepAlive = 25` below endpoint
+
+### Starting/stopping wireguard and showing status
+- Start wireguard with wg-quick up wg0
+- Stop wireguard with wg-quick down wg0
+- Show wireguard status with “wg show”
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/44c59e74-1080-44d8-8b22-8b19c3455072)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/2ab140c9-4b9c-4207-95e9-c617be32e24b)
+
+_NOTE: If you stop working on the lab and come back to it later - your AWS Ubuntu server may have a new IP address._
+- Simply updating the peer address in wg0.conf on xubuntu-lan will work
+- “wg-quick up wg0”  on both systems will re-establish the tunnel
+
+## Connectivity Test #1
 
