@@ -63,5 +63,70 @@ sudo chmod go= /etc/wireguard/private.key
 sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key
 ```
 
+### Wireguard - Create wg0 Interface 
+
+On AWS Ubuntu box:
+```
+ip link add dev wg0 type wireguard
+ip address add dev wg0 10.0.101.1/24
+wg set wg0 private-key /etc/wireguard/private.key
+wg set wg0 listen-port 51900
+ip link set wg0 up
+wg
+ip a
+hostname -I
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/3b593fe4-d63b-4094-8506-7180d2385e5f)
+
+On xubuntu LAN:
+```
+ip link add dev wg0 type wireguard
+ip address add dev wg0 10.0.101.2/24
+wg set wg0 private-key /etc/wireguard/private.key
+wg set wg0 listen-port 51900
+ip link set wg0 up
+wg
+ip a
+hostname -I
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8a32ef09-f6d8-4cdb-9f55-5e3fc62da389)
+
+### Configure xubuntu-lan as a peer on aws-ubuntu-peer 
+- copy text of public xubuntu-lan public key
+- On AWS ubuntu:
+```
+wg set wg0 peer (insert key here) allowed-ips 10.0.101.2/32 endpoint 10.0.5.6:51900
+wg
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/3a8380d6-1e4d-4a8b-ba0d-4d516054823a)
+
+### Configure aws-ubuntu-peer as a peer on xubuntu-lan
+- Add aws ubuntu's public key to xubuntu-lan
+- On xubuntu-lan::
+```
+wg set wg0 peer (insert key here) allowed-ips 10.0.101.1/32 endpoint ec2-34-204-5-52.compute-1.amazonaws.com:51900
+wg
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/45ce1c8b-5946-497c-9c25-a0a503faae4e)
+
+### Inbound Rules on AWS 
+
+Edit the security group you assigned to your ubuntu instance
+- Add Custom Inbound UDP rule to allow port 51900
+- Add ICMP Inbound Rule to allow (if it doesn’t exist already)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/ecf30e9e-f7ba-43b4-86df-9db04976606b)
+
+### Save Configurations on aws and xubuntu-lan 
+```
+wg showconf wg0 | tee /etc/wireguard/wg0.conf
+```
+This will take the current wireguard config for wg0 and save it as a config file
+
+
 
 
