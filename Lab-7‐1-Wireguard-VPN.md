@@ -221,6 +221,16 @@ PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACC
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/4c717fa0-069e-4592-a8b3-bcf784928330)
 
+On xubuntu-WAN:
+```
+sudo nano wg0.conf
+```
+
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE 
+```
+
 On box boxes:
 ```
 sudo sysctl -w net.ipv4.ip_forward=1 
