@@ -156,4 +156,85 @@ _NOTE: If you stop working on the lab and come back to it later - your AWS Ubunt
 - “wg-quick up wg0”  on both systems will re-establish the tunnel
 
 ## Connectivity Test #1
+```
+ssh champuser@10.0.101.2
+```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/72be922a-09fa-4420-bd6a-2eb0583d9be1)
+
+## Step 3: Configure Apache on AWS-Ubuntu
+
+Install and configure apache on AWS-Ubuntu and have it listen on port 8080
+- Install service (called apache2)
+- Once installed, create a new /var/www/html/index.html file. Can just be a text file that includes your name and SEC-440 Wireguard Lab. Make sure file is readable by everyone
+- Update apache config to listen on port 8080 instead of 80 (tip /etc/apache2/ports.conf)
+- Start the apache2 service and make sure you can access the page locally (e.g. with curl)
+
+
+On AWS Ubuntu:
+```
+sudo apt-get install apache2
+cd /var/www/html/
+sudo mv index.html index.txt
+sudo nano index.html
+sudo chmod 644 index.html
+ls -l
+cd ..
+cd /etc/apache2
+sudo nano ports.conf
+```
+
+Change Listen 80 to Listen 8080
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/32da8d4a-5f44-4684-b8c1-90a63154fc10)
+
+```
+sudo systemctl restart apache2
+sudo systemctl status apache2
+```
+
+On xubuntu-lan:
+```
+curl http://10.0.101.1:8080
+```
+
+## Connectivity Test #2 
+
+xubuntu-lan to aws-peer over an arbitrary port 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/ce0d10e9-0354-4261-aa2e-1a946c760693)
+
+## Step 4: AWS-Ubuntu to web via xubuntu-lan forwarding 
+
+On AWS ubuntu:
+```
+sudo -i
+cd /etc/wireguard
+sudo nano wg0.conf
+```
+- Add 10.0.5.0/24 to the end of the allowed the allowed IPs line
+- Add this to interfaces section:
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE 
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/4c717fa0-069e-4592-a8b3-bcf784928330)
+
+On box boxes:
+```
+sudo sysctl -w net.ipv4.ip_forward=1 
+sudo sysctl -p
+wg-quick down wg0
+wg-quick up wg0
+wg show
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/171903ad-4644-415b-9e80-e280d24c71bf)
+
+## Connectivity Test #3 
+- From AWS-Ubuntu - curl to a web server inside the SEC-440 network (e.g.10.0.6.10 which should be HAProxy pointing to your web servers)
+
+```
+curl http://10.0.5.100
+```
