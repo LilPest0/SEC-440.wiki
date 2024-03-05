@@ -245,6 +245,10 @@ wg show
 ## Connectivity Test #3 
 - From AWS-Ubuntu - curl to a web server inside the SEC-440 network (e.g.10.0.6.10 which should be HAProxy pointing to your web servers)
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/c9c5caf4-e7fb-4dd3-a418-607bfb6d5ebb)
+
 ```
 curl http://10.0.5.100
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/21db92d1-8a9e-413f-a6b4-1bb7c29515c6)
