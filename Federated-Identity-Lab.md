@@ -127,3 +127,14 @@ if __name__ == "__main__":
     # app.run(debug=True)
     app.run(ssl_context="adhoc")
 ```
+
+In terminal:
+```
+python3 -m venv venv
+source venv/bin/activate
+pip3 install wheel
+pip3 install Flask
+pip3 install pyOpenSSL
+pip3 install requests_oauthlib
+python3 webapp.py
+```
