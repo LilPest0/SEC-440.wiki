@@ -138,3 +138,18 @@ pip3 install pyOpenSSL
 pip3 install requests_oauthlib
 python3 webapp.py
 ```
+
+Open local Firefox and browse to https://127.0.0.1:5000/
+
+- Should see the JSON content of the users github profile!
+
+
+### Deliverable 2:
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/d75282e1-c3d2-461b-8c5e-11213ba80ede)
+
+## Step 3: Monitor the OAuth Process
+
+### Deliverable 1:
+
+
