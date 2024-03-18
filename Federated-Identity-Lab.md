@@ -96,6 +96,64 @@ I found my plaintext password 💀
 pip3 freeze > requirements.txt
 ```
 
-![image](https://github.com/LilPest0/SEC-440/assets/90120192/08cb8d74-9670-4f11-bd94-fc472993d24f)
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/febfacee-54e5-4049-afef-5a5532df8eaf)
 
+## Step 4: Create OAuth “Prod App” for AWS EC2 Instance
+
+Create a new Ubuntu 22.04 LTS instance on AWS using the AWS Academy Learner Lab.  Create or edit the associated EC2 Security group such that tcp/5000 is allowed through
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/c86070ff-bb5e-4c0b-a358-df8a75c7e868)
+
+Repeat Step 1 to create a new Github OAuth App called Prod to use on your EC2 server. Make note of the new Client ID and Secret
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/33684c3c-564b-4b97-bfe0-881645ccb786)
+
+Make new client secret
+
+## Step 5: Port and Configure your Webapp to EC2
+
+Connect to instance
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/424d4fec-c739-4d67-91db-93b23b8c27d9)
+
+In AWS terminal:
+
+```
+wget https://raw.githubusercontent.com/LilPest0/SEC-440/main/oauthlab/webapp.py
+sudo nano webapp.py
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/ef148c32-0ff0-4abb-b944-73cfa2d9a6b8)
+
+Change last line of webapp.py to `app.run(host='0.0.0.0', port=5000, ssl_context="adhoc")`
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/3abe6a19-1382-47db-80ce-2e606e6fa55d)
+
+```
+sudo apt-get update
+sudo apt install python3-pip
+wget https://raw.githubusercontent.com/LilPest0/SEC-440/main/oauthlab/requirements.txt
+pip install -r requirements.txt
+```
+
+Make new creds.json file, but use new creds
+```
+{
+    "client_id":"potato",
+    "client_secret":"carrot",
+    "authorization_base_url":"https://github.com/login/oauth/authorize",
+    "token_url":"https://github.com/login/oauth/access_token"
+}
+```
+
+In AWS Terminal:
+```
+pip3 install Flask
+pip3 install requests_oauthlib
+python3 webapp.py
+```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/35d8061d-c895-4edc-a08e-02884615620f)
+
+Go to public IP of instance
 
