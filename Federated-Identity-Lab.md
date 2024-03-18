@@ -157,3 +157,12 @@ python3 webapp.py
 
 Go to public IP of instance
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/548d4d71-8eff-4e50-8b19-f2861f1156fc)
+
+### Deliverable 7, Port your source code to ec2.  Provide a screenshot similar to either of the following two.  Make sure to change your credentials to your new production OAuth application.
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9abe4a9b-996e-4ce8-aad7-c74bab7dbc0b)
+
+### Reflection:
+
+This lab was relatively easy, and I was able to get it done in one day. Federated identity is pretty straightforward, and I thought it was interesting to compare it to other authentication methods we've used in class.
