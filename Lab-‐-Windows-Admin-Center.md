@@ -71,20 +71,46 @@ sconfig
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/8bfa9d92-ad6f-4f99-8db3-c825c69dce64)
 
-## LAB - Windows Admin Center
+# LAB - Windows Admin Center
 
-Task 1: Install Windows Admin Center on FS01 (hint: the “Get more info” link when starting Server Manager is actually helpful)
+## Task 1: Install Windows Admin Center on FS01 (hint: the “Get more info” link when starting Server Manager is actually helpful)
 
 - Open Server Manager on FS01
 - Follow links to download, keep defaults
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/30e2f800-3d63-4826-87b9-5f163ad52def)
 
-- attempt to Open `fs01.benji.local` in web browser
+Open `fs01.benji.local` in web browser
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/de9352e2-04f8-4f7a-923e-804fce76b76e)
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/0ee159ad-5f57-40c5-a322-5a74e477b4e2)
 
-Task 2: Add Windows Admin Center “Extensions” for Active Directory and DNS management
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/48f6dd48-5b2a-4624-95f6-9e6192eda941)
+
+### Deliverable 1. Screenshot similar to the one below, showing three of your windows systems.
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/abbc7301-1a01-41fe-bbe5-347f2b5d1eb1)
+
+Deliverable 2. Figure out how to add functionality to WAC that will allow us to manage AD and DNS  Provide screenshots similar to the two below
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/4dc96f4b-385b-4e5d-be98-a010aa2cf453)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/5bad4fb1-9fdb-40f0-a723-95fe4d13deb3)
+
+### Deliverable 2. 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/ce8e20f9-8b80-4e25-9362-7e198e88d193)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/86324b1a-ff49-4a9d-b2f0-0c837ebef410)
+
+## Task 2: Add Windows Admin Center “Extensions” for Active Directory and DNS management
+
+### Deliverable 3. Figure out how to invoke a remote powershell session with AD01 (MGMT01 in screenshot)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/7419e3bc-a5dd-41d2-aa41-e8aab88bb593)
+
+### Deliverable 4:  Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC
 
 
 
