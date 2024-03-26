@@ -80,7 +80,7 @@ Task 1: Install Windows Admin Center on FS01 (hint: the “Get more info” link
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/30e2f800-3d63-4826-87b9-5f163ad52def)
 
-- Open `fs01.benji.local` in web browser
+- attempt to Open `fs01.benji.local` in web browser
 
 
 
