@@ -110,7 +110,39 @@ Deliverable 2. Figure out how to add functionality to WAC that will allow us to 
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/7419e3bc-a5dd-41d2-aa41-e8aab88bb593)
 
-### Deliverable 4:  Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC
+Deliverable 4:  Figure out how to deal with this error for wks1 and demonstrate your success by using the Remote Desktop Feature within WAC
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9f03ecd1-1580-48cb-9e50-4082c0dae125)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/4b263a5b-ce5e-465c-a68a-f063c0c05c0b)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/49a4aae4-c366-4a6a-88a9-608805e9d4bb)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/1246a12f-30f1-4b6f-86e3-4299eaba8567)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/75b3fb4e-a796-42d8-be88-b1488eb12bb8)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/e1c1fcdc-73fc-4502-93b1-f5816606da08)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9f45dcf3-705f-496d-9da2-43436ea95a11)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/b8153cc4-a2e3-4ea3-881d-4a3766acd1a9)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8e5727ec-71da-4abb-9a0e-6ddda7b3b51e)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/30023e0f-5477-4ae6-8d42-fca174a106e6)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/028d37f4-ef02-4a4b-9a3b-874f6dd2f6e9)
+
+On wks01 powershell:
+```
+gpupdate
+Get-Service winrm
+Get-NetFirewallRule -DisplayGroup 'Windows Remote Management' -PolicyStore ActiveStore -PolicyStoreSourceType GroupPolicy | Select DisplayName, Enabled
+```
+
+
+
+## Deliverable 4
 
 
