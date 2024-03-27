@@ -251,9 +251,4 @@ systemctl restart httpd
 systemctl status httpd
 ```
 
-systemctl stop httpd
-systemctl status httpd
-usermod -aG wheel restrictedduser 
-~ exit, log in as restrictedduser
-systemctl restart httpd
-systemctl status httpd
+Associate restricteduser to the user_u SELinux user.  Logout as the restricted user, login again and reattempt the restart of httpd.  This should fail.
