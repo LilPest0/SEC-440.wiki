@@ -311,4 +311,6 @@ systemctl status httpd
 
 Associate restricteduser to the user_u SELinux user.  Logout as the restricted user, login again and reattempt the restart of httpd.  This should fail.
 
+### Deliverable 12.  Provide a screenshot that shows the PERM_SUDOERS error
+
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/764e081e-70d5-4935-97d9-e118475a65b3)
