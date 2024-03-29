@@ -193,6 +193,9 @@ ls -lRZ
 
 ## SELinux and SSH Ports
 - Figure out how to move the SSH port from the default of 22.  Adjust SELinux to change the allowed port to 2222. 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/54bb893a-f77c-49cd-ad11-9267b184283a)
+
 ```
 sudo semanage port -a -t ssh_port_t -p tcp 2222
 sudo systemctl restart sshd
@@ -206,10 +209,14 @@ sudo systemctl reload sshd
 ```
 - Change port line to do port 2222
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/171d6a75-cde3-4d9d-9806-2a9a42f3433f)
+
 ### Deliverable 9.  Provide screenshots showing an SSH connection from Xubuntu-LAN to rocky over port 2222.
 ```
 ssh regularuser@10.0.5.100 -p 2222
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/82347030-60c2-413c-a58c-b511f9d7ef9a)
 
 ## Preventing su
 Note the semanage login command used to switch regular user from the unconfined user to the user_u selinux user.  Do this and then restart your ssh session as regularuser.  Attempt to switch to switcheduser.  
@@ -226,9 +233,13 @@ id -Z
 su - switcheduser
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9219c922-aaab-42f9-94cc-94415e3a8f75)
+
 ### Deliverable 10:  Screenshot showing the selinux error in audit.log.  See if you can find at least two denied messages such as these (note 1003 shows the link between the event and regular user:
 
 - web01: `cat /var/log/audit/audit.log | grep switcheduser | grep failed`
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/79faba23-ab4a-4430-a53a-2003fdd31943)
 
 ## Guest User
 - Figure out how to associate the guestuser account with the guest_u SELinux user.
@@ -237,10 +248,14 @@ su - switcheduser
 semanage login -a -s guest_u guestuser
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/7b2c09a9-d72a-4ea1-bfb9-b45fa101bf60)
+
 - SELinux bools (Boolean, true/false settings) can be used to adjust SELinux settings.   The following booleans are associated with the guest_u SELinux user:
 ```
 getsebool -a | grep guest
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/91cbccb6-54c8-42d3-bcb3-ba2dd0e5c32c)
 
 On xubuntu-lan ssh to guest:
 ```
@@ -262,6 +277,8 @@ ls
 ls -l
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/f10b496f-7807-4793-8f22-f7cac4a5f980)
+
 ## Deliverable 11. Find a log entry that shows that SELinux prevented the execution of the script.
 
 web01:
@@ -269,6 +286,8 @@ web01:
 cat /var/log/audit/audit.log | grep friendly.sh
 journalctl | grep friendly.sh
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/b2c4a745-372b-43e5-b0e9-f5eea5154f84)
 
 ## Preventing sudo for a member of the wheel (sudoers) DAC group
 - As root stop httpd
@@ -280,11 +299,16 @@ systemctl status httpd
 usermod -aG wheel restrictedduser 
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/b6e3444a-d345-4517-b65c-9378cedcbf16)
+
 Log in as restricteduser
 ```
 systemctl restart httpd
 systemctl status httpd
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/5a307100-59cc-4431-811c-e2ab9e3bded3)
+
 Associate restricteduser to the user_u SELinux user.  Logout as the restricted user, login again and reattempt the restart of httpd.  This should fail.
- 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/764e081e-70d5-4935-97d9-e118475a65b3)
