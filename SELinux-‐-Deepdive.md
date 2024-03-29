@@ -6,17 +6,22 @@ On web01:
 systemctl status httpd
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/f116efc5-7ede-42c3-9691-877b102f7c36)
+
 - Ensure that server has access to the Internet for updates etc.
 ```
 ping google.com
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/f6b00d3c-e3f5-4504-90f9-5b58a303861a)
 
 - Create a custom index page with your name and SEC-440 lab info
 ```
 cd /var/www/html
 nano index.html
 ```
-"Benji SEC440"
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/4d539549-e3a0-49e7-bcd9-1e66d9adbff8)
 
 - NOTE: you will need to use SSH later in lab and web01 and/or web02 may have google 2fa auth configured.  May need to disable temporarily (see /etc/pam.d/sshd and comment out line)
 ```
@@ -25,8 +30,11 @@ nano sshd
 ```
 - Comment out last line
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/993635e5-8942-4038-8029-a6a19c3b6a65)
+
 ### Deliverable 1.  Provide a screenshot that shows you accessing your index page from a web browser on one of your xubuntu workstations.
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8ce10b52-b42b-4b78-b462-1c95c9c6293b)
 
 ## SELinux Packages
 - NOTE: SELinux is included and enabled by default in Rocky - but, Install the following selinux related packages to help with management and troubleshooting
@@ -56,12 +64,23 @@ passwd restrictedduser
 ps -efZ | grep apache
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/bc0bcad3-29c1-45cc-858f-d9852ecbd00a)
+
+This is the domain: 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/b5e8287b-5e92-4288-83d7-1038d662dc22)
+
 ### Deliverable 3. What is the selinux type for /var/www/html/index.html? Take a screenshot with that type highlighted
 ```
 cd /var/www/html
 ls -lZ
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/ad11188f-98c6-4482-bd28-89c09d6f4ad1)
+
+These are the types: 
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/cf6b5baf-7bfb-4635-b8d1-383378beda0f)
 
 ```
 cp /etc/redhat-release /var/www/html
@@ -70,6 +89,7 @@ cp /etc/redhat-release /var/www/html
 ### Deliverable 4.  Provide a screenshot similar to the one below
 - Navigate to webpage
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/c5b1289f-ff7b-4cab-a026-98af814d6cfa)
 
 - Examine the original context type of /etc/redhat-release.  
 ### Deliverable 5.  What was it?  Based upon the copy operation, what can you conclude happens during a copy?
@@ -83,7 +103,12 @@ echo $USER $HOSTNAME > userhost.txt
 cat userhost.txt
 sudo mv userhost.txt /var/www/html
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/cfcc46f8-7647-47fa-85b5-44889daa0ea0)
+
 - Navigate to the file, you should get an error.
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8cc55f66-175e-4a43-b7f7-901724fc2f16)
 
 ### Deliverable 6.  
 
@@ -95,6 +120,8 @@ cd /var/www/html
 ls -lZ
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/0a84ff6d-df99-4e2e-8c3f-11398ad22c4f)
+
 6b.  What happens to the selinux context when you move a file?
 - The selinux stayed the same, so this means it only changes is you copy it.
 
@@ -103,15 +130,19 @@ cd /var/log/httpd
 cat error_log | grep userhost.txt
 ```
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/0b8dd334-03c4-41fe-a83e-f08efbd9d5ed)
+
 This is where things start to go sideways. Everyone can read the file, including apache. Why is the permission denied?
 
 ### Deliverable 7:  Examine /var/log/audit/audit.log or use the semanage techniques shown in the video for any reference to the unfortunate file.  What did you find?  
 
 - Provide a screenshot of the relevant log entry. `cat /var/log/audit/audit.log | grep userhost.txt`
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/1d9f0882-1761-4335-9374-abd264474b1e)
 
 - Make the fix using restorecon (might google this) `restorecon /var/www/html/userhost.txt`
-
 - Provide another screenshot showing a successful browsing session to the file similar to this:
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/6ea55d6c-5c68-4799-b09a-289fbcf8af9d)
 
 ## Enabling User Dirs.
 
@@ -124,6 +155,8 @@ nano userdir.conf
 - Comment out `UserDir disabled`
 - Add `UserDir enabled`
 - Comment out `UserDir public_html`
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/8c6ab5df-7d12-4305-9a52-d0abd372ea26)
 
 ```
 cd /home/regularuser
@@ -155,6 +188,8 @@ sudo systemctl restart httpd
 ssh regularuser@10.0.5.100
 ls -lRZ
 ```
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/f19732fa-c4ec-4919-abe5-9675f64b10cd)
 
 ## SELinux and SSH Ports
 - Figure out how to move the SSH port from the default of 22.  Adjust SELinux to change the allowed port to 2222. 
