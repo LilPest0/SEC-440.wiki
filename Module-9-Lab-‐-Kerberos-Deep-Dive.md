@@ -9,6 +9,8 @@
 
 - Access your xubuntu-lan system and install Wireshark
 
+TRY INSTALLING WIRESHARK ON FS01?
+
 ```
 sudo add-apt-repository ppa:wireshark-dev/stable
 sudo apt update
