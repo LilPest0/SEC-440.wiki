@@ -20,6 +20,9 @@ sudo wireshark
 - 💡 Note, your LAN switch has been configured to allow promiscuous network capture.  In a real environment, this would take a little more work on your part.
 - On wks01, login to the Domain as the new normal domain user 
 - Navigate/map to you file share on FS01  \\yourserver\\\yourname-share
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/1bcab969-5822-42ef-8fa2-7345f8a64ec6)
+
 - Stop and filter the Capture
 
 ### Deliverable 1.  Screenshot of Wireshark with a filter that displays only kerberos related traffic.
