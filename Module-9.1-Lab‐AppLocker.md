@@ -76,10 +76,14 @@ In Group Policy Manager, make sure to enforce this GPO on the OU, and that it is
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/3dd9d1fb-0977-4975-9199-56c3749da12c)
 
-## Enable Application Identity Service: (CONTINUE HERE)
-- For the DC  use service.msc to search and find the Application Identity and start it, as seen below:
+## Enable Application Identity Service: 
+- For the DC use service.msc to search and find the Application Identity and start it, as seen below:
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/eb224c00-8ea5-4060-aacd-d5222b0450c8)
 
 - For wks01 - log in as your -reg user.  Open services.msc as administrator and start the Application Identity service
+
+
 
 ## Client Side (wks01-yourname)
 - From a command line, run gpupdate /force to make sure the GPO is updated 
