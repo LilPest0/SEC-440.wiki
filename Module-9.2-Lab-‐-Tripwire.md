@@ -209,6 +209,7 @@ See result below (in this case, 2 files were added, test2.txt and sec-440.txt)
 
 ### Deliverable 1: Screenshot of Added File
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/60831aec-94d9-4cc7-afff-1bf6e91e6708)
 
 ## Step 4 - Add new rule to Tripwire
 If Apache is not installed on the server - run “agt install apache2”
@@ -265,6 +266,7 @@ And you will get a notification about system violations with security level 100 
 
 ### Deliverable 2: Screenshot of Website Data Ruleset alert
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/462803ff-ca21-4767-b927-c3a5ae9d66e4)
 
 ## Step 5 - Setup Tripwire notification and cron
 NOTE: In our labs - e-mail might not work - but you can still follow through the steps to set it up.
@@ -344,3 +346,6 @@ Output the binary report to a text file with something like the following:
 Cat the report file and you should see the info typically sent to stdout.
 
 ### Deliverable 3: Screenshot of Tripwire Report textfile contents
+
+  
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/358ab659-0fa2-4bf4-b20d-b2bdfc01a6c9)
