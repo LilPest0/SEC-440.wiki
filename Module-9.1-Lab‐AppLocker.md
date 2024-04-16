@@ -83,8 +83,6 @@ In Group Policy Manager, make sure to enforce this GPO on the OU, and that it is
 
 - For wks01 - log in as your -reg user.  Open services.msc as administrator and start the Application Identity service
 
-
-
 ## Client Side (wks01-yourname)
 - From a command line, run gpupdate /force to make sure the GPO is updated 
 
@@ -93,6 +91,8 @@ In Group Policy Manager, make sure to enforce this GPO on the OU, and that it is
 - Try to install the notepad++ application.
 
 ## Deliverable #2: Submit a screenshot similar to the one below showing your test of installing Notepad++ on wks01.
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/d8b6c9fb-cd5f-4577-b91d-85320d6d20fb)
 
 ## Deliverable #3: Create a rule that will Allow 7zip.exe and winrar.exe to run based on their hash values. Provide the screenshots for the GPO rules and showing that the app can run (may still need to provide admin creds).
 
