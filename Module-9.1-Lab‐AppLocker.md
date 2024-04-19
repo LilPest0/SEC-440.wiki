@@ -109,5 +109,18 @@ Create a New Software Restriction Policy:
 Enforce the Policy:
 - Once you've added the hash rules, the policy should be enforced immediately.
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/9fc56cd3-450b-4155-90c5-21b334730df2)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/55a2913b-2550-46d6-9e33-ed7f365264d1)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/13304242-a59d-41b8-a5ed-6cf94f60446a)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/dc91f975-f9ab-4372-98b5-627cca047968)
+
 ## Deliverable #3: Create a rule that will Allow 7zip.exe and winrar.exe to run based on their hash values. Provide the screenshots for the GPO rules and showing that the app can run (may still need to provide admin creds).
 
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/1b7981b0-6583-4eff-afd8-cd98c54390fa)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/0212a55e-d61a-42c8-8427-1d3bae163f86)
+
+![image](https://github.com/LilPest0/SEC-440/assets/90120192/fdf90c3d-4183-4090-b8df-c441752f313e)
