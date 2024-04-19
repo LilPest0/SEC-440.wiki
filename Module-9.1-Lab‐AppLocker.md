@@ -94,5 +94,20 @@ In Group Policy Manager, make sure to enforce this GPO on the OU, and that it is
 
 ![image](https://github.com/LilPest0/SEC-440/assets/90120192/d8b6c9fb-cd5f-4577-b91d-85320d6d20fb)
 
+### Using Group Policy Object (GPO) with Software Restriction Policies:
+
+Create a New Software Restriction Policy:
+- Open the Local Group Policy Editor (gpedit.msc).
+- Navigate to Computer Configuration > Windows Settings > Security Settings > Software Restriction Policies.
+- Right-click on Software Restriction Policies and choose New Software Restriction Policies.
+
+- Add Hash Rules:
+ - Under Additional Rules, right-click and select New Hash Rule.
+ - Browse to and select 7zip.exe, then repeat for winrar.exe.
+ - Click OK to add the hash rules.
+
+Enforce the Policy:
+- Once you've added the hash rules, the policy should be enforced immediately.
+
 ## Deliverable #3: Create a rule that will Allow 7zip.exe and winrar.exe to run based on their hash values. Provide the screenshots for the GPO rules and showing that the app can run (may still need to provide admin creds).
 
