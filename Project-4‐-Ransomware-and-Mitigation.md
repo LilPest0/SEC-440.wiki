@@ -6,7 +6,7 @@ A professional demonstration that walks through your malware using a test case a
 ## Deliverable 2.  
 A professional demonstration that illustrates how the threat was mitigated.  Show recovery from Deliverable 1.
 
-- Both deliverables are available as one video [here]()
+- Both deliverables are available as one video [here](https://drive.google.com/file/d/1UDKRG9Tovao-KziBGQ8XN-oJN-ic9jmQ/view?usp=sharing)
 
 ## Deliverable 3.
 Tech Journal
